@@ -1,3 +1,5 @@
+> This doesn't work :(
+
 Cinder runs on OpenGL 3.x, but guests running under Workstation natively support OpenGL up to 2.0. To work around this, we'll build experimental support into a fresh install of Ubuntu 15.10.
 
 - [Reference](http://www.mesa3d.org/vmware-guest.html)
