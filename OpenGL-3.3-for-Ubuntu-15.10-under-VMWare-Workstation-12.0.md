@@ -46,3 +46,31 @@ sudo rm /lib/modules/`uname -r`/kernel/drivers/gpu/drm/vmwgfx.ko* && /
 sudo update-initramfs -u
 
 echo vmwgfx | sudo tee -a /etc/modules
+
+# Finally, load the new module
+sudo modprobe vmwgfx
+```
+
+### Testing
+
+Run this and look for lines starting with `[vmwgfx]`.
+
+```bash
+$ dmesg
+```
+
+This should reveal that the newly created modules are located here.
+
+```bash
+$ find /lib/modules -name vmwgfx.ko -exec ls -l '{}' \;
+-rw-r--r-- 1 root root 304113 Oct  8 10:15 /lib/modules/4.2.0-16-generic/kernel/drivers/gpu/drm/vmwgfx/vmwgfx.ko
+-rw-r--r-- 1 root root 744184 Mar 19 08:47 /lib/modules/4.2.0-16-generic/extra/vmwgfx.ko
+```
+
+### Reboot
+
+You are done. Reboot, and run this.
+
+```bash
+$ glxinfo
+```
