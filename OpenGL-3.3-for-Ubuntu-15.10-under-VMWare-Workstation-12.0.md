@@ -7,10 +7,17 @@ Cinder runs on OpenGL 3.x, but guests running under Workstation natively support
 # OpenGL 3.3 support for Ubuntu 15.10 running within VMWare Workstation 12.0
 
 sudo apt-get install \
-	install git-core \
-	automake libtool libpthread-stubs0-dev \
-	xserver-xorg-dev x11proto-xinerama-dev libx11-xcb-dev \
-	libxcb-glx0-dev libxrender-dev && \
+	git-core \
+	automake \
+        libtool \
+        libpthread-stubs0-dev \
+	xserver-xorg-dev \
+        x11proto-xinerama-dev \
+        libx11-xcb-dev \
+	libxcb-glx0-dev \
+        mesa-utils \
+        libxrender-dev
+
 sudo apt-get build-dep libgl1-mesa-dri libxcb-glx0-dev
 
 git clone git://anongit.freedesktop.org/git/mesa/mesa
